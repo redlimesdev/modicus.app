@@ -180,7 +180,7 @@
         <h1 id="t">A quiet home screen.</h1>
         <p class="lead">modicus is a minimalist launcher for Android: a home screen that shows your apps as plain text, in black and white. By default no colorful icons and no badges. Your phone asks for less of your attention.</p>
         <p>It is quiet by default and yours to adjust. Add color, icons or a wallpaper where they help, and keep the rest calm, so your home screen is convenient and less distracting at the same time.</p>
-        <p>Free to use. No ads, no subscription. Only the optional Premium (widgets and work profile) is a one-time purchase of € 2,99.</p>
+        <p>Free to use. No ads, no subscription. Only the optional Premium (widgets, work profile and quiet hours) is a one-time purchase of € 2,99.</p>
         <a class="play" href="https://play.google.com/store/apps/details?id=com.modicus.app"><img src="google-play-badge.png" alt="Get it on Google Play" width="478" height="142"></a>
         <p class="meta">Android 10 and newer.</p>
       </div>
@@ -274,9 +274,10 @@
     <section aria-labelledby="w">
       <div class="cols" style="align-items:center">
         <div>
-          <h2 id="w">Premium: widgets and work profile</h2>
+          <h2 id="w">Premium: widgets, work profile and quiet hours</h2>
           <p>Premium adds a widgets screen: a clock, the weather or your calendar, shown in black, white and gray to match, or in full color if you prefer. You can choose widgets or favs as your start screen.</p>
-          <p>If your phone has a work profile, favs gets a private and a work tab, each with its own groups and its own quick menu, and you can pause your work apps after hours. One purchase of € 2,99, no subscription. It works offline.</p>
+          <p>If your phone has a work profile, favs gets a private and a work tab, each with its own groups and its own quick menu, and you can pause your work apps after hours.</p>
+          <p>Quiet hours: at the times you set, favs shows only the calm apps you marked. The rest of your apps are still one swipe away in all. One purchase of € 2,99, no subscription. It works offline.</p>
           <p class="meta">Everything else in modicus is free.</p>
           <p class="meta">The screen-time widget shown is <a href="https://play.google.com/store/apps/details?id=com.socialscap.app">SocialsCap</a>, also by RedLimesDev.</p>
         </div>
@@ -354,8 +355,14 @@
   document.querySelector('.carousel .prev').addEventListener('click',function(){stop();go(i-1);});
   document.querySelector('.carousel .next').addEventListener('click',function(){stop();go(i+1);});
   tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(i+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(i-1);}});
-  function dwell(x){return x.tagName==='VIDEO'?Math.round(((x.duration||6.5)+(x.loop?-0.45:1.5))*1000):3500;}
-  function tick(){auto=setTimeout(function(){if(!document.hidden)go(i+1);auto=setTimeout(tick,reduce?0:750);},dwell(im[i]));}
+  function adv(){go(i+1);auto=setTimeout(tick,750);}
+  function tick(){var x=im[i],n2=0;
+    if(x.tagName!=='VIDEO'){auto=setTimeout(adv,3500);return;}
+    (function poll(){auto=setTimeout(function(){n2++;var d=x.duration;
+      if(document.hidden){poll();return;}
+      if(n2>180){adv();return;}
+      if(x.loop){if(d&&x.currentTime>=d-0.45)adv();else poll();}
+      else{if(x.ended){auto=setTimeout(adv,1500);}else poll();}},100);})();}
   if(!reduce){tick();}
   Array.prototype.forEach.call(im,function(x,k){if(k<4&&x.tagName==='IMG')x.loading='eager';});})();
 </script>
